@@ -1,3 +1,5 @@
+/* Hides Community Guide Topics in Nav dropdown that don't have posts associated with them*/
+
 document.addEventListener("DOMContentLoaded", function () {
   const referenceUrl = "https://hhhunt-communities-combined-site.webflow.io/new-home-communities/the-aire/resource-hub/hidden-page-for-reference";
 
