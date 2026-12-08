@@ -1,4 +1,4 @@
-/* Hides Topic Box if A Post is Not Made Using It */
+/* Hides Community Guide Topics in Nav dropdown that don't have posts associated with them*/
 
 document.addEventListener("DOMContentLoaded", function () {
   const referenceUrl = "https://hhhunt-communities-combined-site.webflow.io/new-home-communities/the-aire/resource-hub/hidden-page-for-reference";
@@ -12,28 +12,26 @@ document.addEventListener("DOMContentLoaded", function () {
       const parser = new DOMParser();
       const referenceDoc = parser.parseFromString(html, "text/html");
 
+      // Build a unique list of available topics
       const availableTopics = new Set(
-        [...referenceDoc.querySelectorAll(".resource-hub_topic-for-filter")]
+        [...referenceDoc.querySelectorAll(".hub_topic-for-filter")]
           .map(el => el.textContent.trim().toLowerCase())
           .filter(Boolean)
       );
 
-      document.querySelectorAll(".aire-comm-guide_heading")
-        .forEach(heading => {
-          const topic = heading.textContent.trim().toLowerCase();
+      // Check dropdown links against available topics
+      document.querySelectorAll(".hub_dropdown-list-link")
+        .forEach(link => {
+          const topic = link.textContent.trim().toLowerCase();
 
           if (!availableTopics.has(topic)) {
-            const wrapper = heading.closest(".aire-comm-guide_topic-wrapper");
-
-            if (wrapper) {
-              wrapper.style.display = "none";
-            }
+            link.style.display = "none";
           }
         });
 
-      console.log("Available topics:", [...availableTopics]);
+      //console.log("Available topics:", [...availableTopics]);
     })
     .catch(error => {
-      console.error("Resource Hub filter error:", error);
+      //console.error("Resource Hub filter error:", error);
     });
 });
