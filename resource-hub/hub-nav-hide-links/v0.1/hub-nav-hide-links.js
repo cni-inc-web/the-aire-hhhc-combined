@@ -14,13 +14,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
       // Build a unique list of available topics
       const availableTopics = new Set(
-        [...referenceDoc.querySelectorAll(".hub_topic-for-filter")]
+        [...referenceDoc.querySelectorAll(".resource-hub_topic-for-filter")]
           .map(el => el.textContent.trim().toLowerCase())
           .filter(Boolean)
       );
 
       // Check dropdown links against available topics
-      document.querySelectorAll(".hub_dropdown-list-link")
+      document.querySelectorAll(".aire-resource-hub_dropdown-link")
         .forEach(link => {
           const topic = link.textContent.trim().toLowerCase();
 
@@ -29,9 +29,9 @@ document.addEventListener("DOMContentLoaded", function () {
           }
         });
 
-      //console.log("Available topics:", [...availableTopics]);
+      console.log("Available topics:", [...availableTopics]);
     })
     .catch(error => {
-      //console.error("Resource Hub filter error:", error);
+      console.error("Resource Hub filter error:", error);
     });
 });

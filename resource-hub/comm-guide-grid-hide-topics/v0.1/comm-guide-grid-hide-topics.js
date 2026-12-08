@@ -13,17 +13,17 @@ document.addEventListener("DOMContentLoaded", function () {
       const referenceDoc = parser.parseFromString(html, "text/html");
 
       const availableTopics = new Set(
-        [...referenceDoc.querySelectorAll(".hub_topic-for-filter")]
+        [...referenceDoc.querySelectorAll(".resource-hub_topic-for-filter")]
           .map(el => el.textContent.trim().toLowerCase())
           .filter(Boolean)
       );
 
-      document.querySelectorAll(".hub_comm-guide_heading")
+      document.querySelectorAll(".aire-comm-guide_heading")
         .forEach(heading => {
           const topic = heading.textContent.trim().toLowerCase();
 
           if (!availableTopics.has(topic)) {
-            const wrapper = heading.closest(".hub_comm-guide_topic-wrapper");
+            const wrapper = heading.closest(".aire-comm-guide_topic-wrapper");
 
             if (wrapper) {
               wrapper.style.display = "none";
@@ -31,9 +31,9 @@ document.addEventListener("DOMContentLoaded", function () {
           }
         });
 
-      //console.log("Available topics:", [...availableTopics]);
+      console.log("Available topics:", [...availableTopics]);
     })
     .catch(error => {
-      //console.error("Resource Hub filter error:", error);
+      console.error("Resource Hub filter error:", error);
     });
 });

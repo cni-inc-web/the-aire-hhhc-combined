@@ -13,21 +13,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
       // Build a unique list of available topics
       const availableTopics = new Set(
-        [...referenceDoc.querySelectorAll(".hub_topic-for-filter")]
+        [...referenceDoc.querySelectorAll(".resource-hub_topic-for-filter")]
           .map(el => el.textContent.trim().toLowerCase())
           .filter(Boolean)
       );
 
       // Check each topic within each section
-      document.querySelectorAll(".hub_comm-guide-topics_section")
+      document.querySelectorAll(".aire-resource-hub_comm-guide-topic-section")
         .forEach(section => {
-          const topics = section.querySelectorAll(".hub_comm-guide_topic");
+          const topics = section.querySelectorAll(".aire-resource-hub_comm-guide-topic");
 
           topics.forEach(topic => {
             const topicName = topic.textContent.trim().toLowerCase();
 
             if (!availableTopics.has(topicName)) {
-              const wrapper = topic.closest(".hub_comm-guide_topics-wrapper");
+              const wrapper = topic.closest(".aire-resource-hub_comm-guide-topics");
 
               if (wrapper) {
                 wrapper.style.display = "none";
@@ -37,7 +37,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
           // Hide section if all topic groups are hidden
           const allHidden = [...topics].every(topic => {
-            const wrapper = topic.closest(".hub_comm-guide_topics-wrapper");
+            const wrapper = topic.closest(".aire-resource-hub_comm-guide-topics");
             return !wrapper || getComputedStyle(wrapper).display === "none";
           });
 
@@ -46,10 +46,10 @@ document.addEventListener("DOMContentLoaded", function () {
           }
         });
 
-      //console.log("Available topics:", [...availableTopics]);
+      console.log("Available topics:", [...availableTopics]);
     })
     .catch(error => {
-      //console.error("Resource Hub filter error:", error);
+      console.error("Resource Hub filter error:", error);
     });
 });
 </script>
