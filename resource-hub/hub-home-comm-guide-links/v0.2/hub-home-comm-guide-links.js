@@ -1,4 +1,3 @@
-<script>
 document.addEventListener("DOMContentLoaded", function () {
   const referenceUrl = "https://hhhunt-communities-combined-site.webflow.io/new-home-communities/the-aire/resource-hub/hidden-page-for-reference";
 
@@ -52,4 +51,3 @@ document.addEventListener("DOMContentLoaded", function () {
       //console.error("Resource Hub filter error:", error);
     });
 });
-</script>
