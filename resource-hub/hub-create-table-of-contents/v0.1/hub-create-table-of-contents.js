@@ -29,7 +29,7 @@ $(document).ready(function () {
         t = t.replace(/ *\([^)]*\) */g, "");
         t = t.replace(/ *\([^)]*\) */g, "").toLowerCase();
 
-        console.log(t);
+        //console.log(t);
         return t;
 
     }
