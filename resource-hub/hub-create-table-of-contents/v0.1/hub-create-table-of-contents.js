@@ -1,7 +1,7 @@
 $(document).ready(function () {
 
     // check to see if the blog list has been turned on
-    if ($("div").hasClass("whats-new_toc-wrapper")) {
+    if ($("div").hasClass("hub_toc-wrapper")) {
         var header = '';
         $(".hub_article-body h2").each(function () {
             // get each h2 text
