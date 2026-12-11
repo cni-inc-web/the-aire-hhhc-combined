@@ -6,12 +6,12 @@ document.addEventListener("DOMContentLoaded", () => {
       heading.insertAdjacentElement("afterend", separator);
     });
 
-    article.querySelectorAll("h3").forEach((heading, index) => {
+    article.querySelectorAll(".hub_whats-new_date").forEach((date, index) => {
       if (index === 0) return;
 
       const separator = document.createElement("div");
       separator.className = "hub_section-separator";
-      heading.insertAdjacentElement("beforebegin", separator);
+      date.insertAdjacentElement("beforebegin", separator);
     });
   });
 });
