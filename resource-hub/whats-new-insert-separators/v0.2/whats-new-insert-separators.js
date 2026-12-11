@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
     
     */
 
-    article.querySelectorAll(".hub_whats-new_date").forEach((date, index) => {
+    article.querySelectorAll("blockquote").forEach((date, index) => {
       if (index === 0) return;
 
       const separator = document.createElement("div");
